@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Temperatura</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Conversor de Temperatura</h1>
+
+    <input type="number" id="celsius" placeholder="Ingrese grados Celsius">
+    <button onclick="convertir()">Convertir</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        function convertir() {
+            let celsius = parseFloat(document.getElementById("celsius").value);
+
+            if (isNaN(celsius)) {
+                document.getElementById("resultado").textContent =
+                    "Por favor, ingrese una temperatura válida.";
+                return;
+            }
+
+            let fahrenheit = (celsius * 9 / 5) + 32;
+
+            document.getElementById("resultado").textContent =
+                `${celsius} °C = ${fahrenheit.toFixed(2)} °F`;
+        }
+    </script>
+
+</body>
+</html>
