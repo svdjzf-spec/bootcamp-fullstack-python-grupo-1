@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transferencias</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+    body {
+        background-color: lightgreen;
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    button {
+        margin: 10px;
+        margin-left: 0px;
+    }
+    </style>
+</head>
+    <body>
+
+<div class="container mt-5" style="max-width: 400px;">
+
+    <h2 class="text-center">Transferencias</h2>
+
+    <div class="alert alert-success">
+        Saldo disponible: <strong id="saldo"></strong>
+    </div>
+
+    <div class="mb-3">
+        <label for="destinatario" class="form-label">Destinatario</label>
+        <input type="text" id="destinatario" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label for="monto" class="form-label">Monto</label>
+        <input type="number" id="monto" class="form-control">
+    </div>
+
+    <button class="btn btn-success w-100" onclick="transferir()">
+        Transferir
+    </button>
+
+    <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#modalContacto">
+    Nuevo contacto
+    </button>
+
+    <div class="modal fade" id="modalContacto" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Nuevo contacto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" id="nombreContacto" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Número de cuenta</label>
+                    <input type="text" id="cuentaContacto" class="form-control">
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button class="btn btn-success" onclick="guardarContacto()">
+                    Guardar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+</div>
+
+<script>
+let saldo = Number(localStorage.getItem("balance")) || 1000;
+
+document.getElementById("saldo").textContent = "$" + saldo.toFixed(2);
+
+function transferir() {
+
+    const destinatario = document.getElementById("destinatario").value.trim();
+    const monto = Number(document.getElementById("monto").value);
+
+    if (destinatario === "") {
+        alert("Ingrese el destinatario.");
+        return;
+    }
+
+    if (isNaN(monto) || monto <= 0) {
+        alert("Ingrese un monto válido.");
+        return;
+    }
+
+    if (monto > saldo) {
+        alert("Saldo insuficiente.");
+        return;
+    }
+
+    saldo -= monto;
+
+    localStorage.setItem("balance", saldo);
+
+    document.getElementById("saldo").textContent = "$" + saldo.toFixed(2);
+
+    alert("Transferencia realizada con éxito.");
+
+    document.getElementById("destinatario").value = "";
+    document.getElementById("monto").value = "";
+}
+
+
+    function guardarContacto() {
+
+    const nombre = document.getElementById("nombreContacto").value.trim();
+    const cuenta = document.getElementById("cuentaContacto").value.trim();
+
+    if (nombre === "" || cuenta === "") {
+        alert("Complete todos los campos.");
+        return;
+    }
+
+    let contactos = JSON.parse(localStorage.getItem("contactos")) || [];
+
+    contactos.push({
+        nombre: nombre,
+        cuenta: cuenta
+    });
+
+    localStorage.setItem("contactos", JSON.stringify(contactos));
+
+    alert("Contacto guardado correctamente.");
+
+    document.getElementById("nombreContacto").value = "";
+    document.getElementById("cuentaContacto").value = "";
+
+    // Cerrar la ventana
+    const modal = bootstrap.Modal.getInstance(document.getElementById("modalContacto"));
+    modal.hide();
+}
+
+let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+transacciones.push({
+    tipo: "Transferencia",
+    monto: monto,
+    fecha: new Date().toLocaleString()
+});
+
+localStorage.setItem("transactionss", JSON.stringify(transactions));
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
