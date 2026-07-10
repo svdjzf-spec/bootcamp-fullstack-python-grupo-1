@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wallet - Depositar</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <style>
+        body {
+            padding: 20px;
+            background-color: aquamarine;
+            font-family: Geneva;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        input {
+            margin-bottom: 20px;
+        }
+
+        button {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h2>Depositar</h2>
+
+    <div class="form-group">
+        <label for="depositAmount">Monto a depositar:</label>
+        <input type="number" class="form-control" id="depositAmount" placeholder="Enter amount">
+        
+        <button class="btn btn-info" onclick="depositar();">Realizar depósito</button>
+
+        
+
+        <a href="menu.html" class="btn btn-secondary">Volver al Menú Principal</a>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+        let saldo = localStorage.getItem("saldo")
+        });
+
+        if (saldo === null) {
+        saldo = 0;
+        localStorage.setItem("saldo", saldo);
+        }
+
+        $("#txtSaldo").val(saldo);
+
+        function depositar() {
+            let monto = Number(document.getElementById("depositAmount").value);
+
+            let balance = Number(localStorage.getItem("balance"));
+
+            localStorage.setItem("balance", balance + monto);
+
+            window.location.href = "menu.html";
+        }
+
+        $(document).ready(function(){
+
+        $(#alert-container)click(function){
+            $(#container)show();
+        }
+        });
+
+        const myTimeout = setTimeout(Redirigiendo, 2000);
+        
+        function myStopFunction() {
+        clearTimeout(myTimeout);
+        }
+    </script>
+</body>
+</html>

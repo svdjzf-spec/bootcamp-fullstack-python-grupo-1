@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Wallet - Últimos Movimientos</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body{
+            padding:20px;
+            background-color:aquamarine;
+            font-family: Geneva, sans-serif;
+        }
+
+        .container{
+            max-width:500px;
+            margin:auto;
+        }
+
+        .ingreso{
+            color:green;
+            font-weight:bold;
+        }
+
+        .gasto{
+            color:red;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Últimos Movimientos</h2>
+
+    <div class="form-group">
+        <label for="filtro">Filtrar por tipo:</label>
+        <select id="filtro" class="form-control">
+            <option value="todos">Todos</option>
+            <option value="compra">Compra</option>
+            <option value="deposito">Depósito</option>
+            <option value="transferencia">Transferencia recibida</option>
+        </select>
+    </div>
+
+    <ul id="listaTransacciones" class="list-group mt-3"></ul>
+
+</div>
+
+<script>
+
+const movimientos = [
+    {
+        descripcion:"Supermercado",
+        tipo:"compra",
+        monto:-45.50
+    },
+    {
+        descripcion:"Salario",
+        tipo:"deposito",
+        monto:1500
+    },
+    {
+        descripcion:"Restaurante",
+        tipo:"compra",
+        monto:-28.75
+    },
+    {
+        descripcion:"Transferencia de Juan",
+        tipo:"transferencia",
+        monto:120
+    }
+];
+
+//Función para mostrar movimientos
+function mostrarMovimientos(tipo){
+
+    $("#listaTransacciones").empty();
+
+    movimientos.forEach(function(movimiento){
+
+        if(tipo==="todos" || movimiento.tipo===tipo){
+
+            $("#listaTransacciones").append(`
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>${movimiento.descripcion}</span>
+
+                    <span class="${movimiento.monto>=0 ? 'ingreso':'gasto'}">
+                        ${movimiento.monto>=0 ? '+' : ''}$${movimiento.monto.toFixed(2)}
+                    </span>
+                </li>
+            `);
+
+        }
+
+    });
+
+}
+
+//Mostrar todos al cargar
+mostrarMovimientos("todos");
+
+//Cuando cambia el select
+$("#filtro").change(function(){
+
+    const tipoSeleccionado=$(this).val();
+
+    mostrarMovimientos(tipoSeleccionado);
+
+});
+
+</script>
+
+</body>
+</html>

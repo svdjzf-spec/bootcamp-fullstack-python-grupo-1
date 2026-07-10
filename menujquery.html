@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wallet - Menú Principal</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <style>
+        body {
+            padding: 20px;
+            background-color: aquamarine;
+            font-family: Geneva;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        button {
+            margin-bottom: 10px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Menú Principal</h2>
+
+        <div class="form-group">
+            <label for="balance">Dinero en cuenta:</label>
+            <h3>$<span id="balance"></span></h3>
+        </div>
+
+        <button class="btn btn-info" onclick="depositar();">Depositar</button>
+        <button class="btn btn-info" onclick="enviarDinero();">Enviar Dinero</button>
+        <button class="btn btn-info" onclick="ultimosMovimientos();">Últimos Movimientos</button>
+
+        <p id="leyenda"></p>
+    </div>
+
+    <script>
+        // Muestra el valor contenido en la variable balance del Local Storage
+        document.getElementById("balance").textContent = Number(localStorage.getItem("balance")).toLocaleString();
+
+        function depositar() {
+            document.getElementById("leyenda").textContent = "Redirigiendo a Depositar...";
+
+            alert("redirigiendo a depositar");
+
+            window.location.href = "./deposit.html";
+
+        }
+
+        function enviarDinero() {
+            document.getElementById("leyenda").textContent = "Redirigiendo a Enviar Dinero...";
+
+            alert("redirigiendo a enviar dinero");
+
+            window.location.href = "./sendmoney.html";
+        }
+
+        function ultimosMovimientos() {
+            document.getElementById("leyenda").textContent = "Redirigiendo a Últimos Movimientos...";
+
+            alert("redirigiendo a ultimos movimientos");
+
+            window.location.href = "./transactions.html";
+        }
+    </script>
+</body>
+</html>

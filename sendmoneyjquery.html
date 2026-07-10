@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet - Enviar Dinero</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+    <style>
+        body {
+            padding: 20px;
+            background-color: aquamarine;
+            font-family: Geneva, sans-serif;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        h2, h3 {
+            text-align: center;
+        }
+
+        #formularioContacto {
+            display: none;
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: white;
+        }
+
+        .contact-info {
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .contact-name {
+            font-weight: bold;
+            display: block;
+        }
+
+        .contact-details {
+            font-size: 14px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Enviar Dinero</h2>
+
+    <div class="form-group">
+        <label for="searchContact">Buscar contacto:</label>
+        <input type="text" class="form-control" id="searchContact" placeholder="Buscar contacto">
+    </div>
+
+    <button id="mostrarFormulario" class="btn btn-primary mb-3">
+        Agregar nuevo contacto
+    </button>
+
+    <div id="formularioContacto">
+
+        <h4>Nuevo Contacto</h4>
+
+        <input type="text" id="nombre" class="form-control mb-2" placeholder="Nombre">
+
+        <input type="text" id="cbu" class="form-control mb-2" placeholder="CBU">
+
+        <input type="text" id="alias" class="form-control mb-2" placeholder="Alias">
+
+        <input type="text" id="banco" class="form-control mb-3" placeholder="Banco">
+
+        <button class="btn btn-success" onclick="agregarContacto()">
+            Guardar
+        </button>
+
+        <button id="cancelar" class="btn btn-secondary">
+            Cancelar
+        </button>
+
+    </div>
+
+    <h3 class="mt-4">Contactos</h3>
+
+    <ul id="contactList" class="list-group">
+
+        <li class="list-group-item">
+            <input type="radio" name="contacto">
+
+            <div class="contact-info">
+                <span class="contact-name">John Doe</span>
+                <span class="contact-details">
+                    CBU: 123456789, Alias: john.doe, Banco: ABC Bank
+                </span>
+            </div>
+        </li>
+
+        <li class="list-group-item">
+            <input type="radio" name="contacto">
+
+            <div class="contact-info">
+                <span class="contact-name">Jane Smith</span>
+                <span class="contact-details">
+                    CBU: 987654321, Alias: jane.smith, Banco: XYZ Bank
+                </span>
+            </div>
+        </li>
+
+    </ul>
+
+    <button class="btn btn-primary mt-3" onclick="enviarDinero()">
+        Enviar dinero
+    </button>
+
+    <a href="menu.html" class="btn btn-secondary mt-3">
+        Volver al Menú Principal
+    </a>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+$(document).ready(function () {
+
+    // Mostrar formulario
+    $("#mostrarFormulario").click(function () {
+        $("#formularioContacto").slideDown();
+    });
+
+    // Ocultar formulario
+    $("#cancelar").click(function () {
+        $("#formularioContacto").slideUp();
+
+        $("#nombre").val("");
+        $("#cbu").val("");
+        $("#alias").val("");
+        $("#banco").val("");
+    });
+
+    // Buscar contactos
+    $("#searchContact").on("keyup", function () {
+
+        let texto = $(this).val().toLowerCase();
+
+        $("#contactList li").filter(function () {
+
+            $(this).toggle(
+                $(this).text().toLowerCase().indexOf(texto) > -1
+            );
+
+        });
+
+    });
+
+});
+
+function agregarContacto() {
+
+    let nombre = $("#nombre").val();
+    let cbu = $("#cbu").val();
+    let alias = $("#alias").val();
+    let banco = $("#banco").val();
+
+    if (nombre === "" || cbu === "" || alias === "" || banco === "") {
+        alert("Complete todos los campos.");
+        return;
+    }
+
+    $("#contactList").append(`
+        <li class="list-group-item">
+            <input type="radio" name="contacto">
+
+            <div class="contact-info">
+                <span class="contact-name">${nombre}</span>
+
+                <span class="contact-details">
+                    CBU: ${cbu},
+                    Alias: ${alias},
+                    Banco: ${banco}
+                </span>
+            </div>
+        </li>
+    `);
+
+    alert("Contacto agregado correctamente.");
+
+    $("#nombre").val("");
+    $("#cbu").val("");
+    $("#alias").val("");
+    $("#banco").val("");
+
+    $("#formularioContacto").slideUp();
+}
+
+function enviarDinero() {
+
+    let contacto = document.querySelector('input[name="contacto"]:checked');
+
+    if (!contacto) {
+        alert("Debe seleccionar un contacto.");
+        return;
+    }
+
+    let monto = Number(prompt("Ingrese el monto a transferir"));
+
+    if (isNaN(monto) || monto <= 0) {
+        alert("Ingrese un monto válido.");
+        return;
+    }
+
+    let balance = Number(localStorage.getItem("balance")) || 1000;
+
+    if (monto > balance) {
+        alert("No tiene saldo suficiente.");
+        return;
+    }
+
+    if (confirm("¿Desea realizar la transferencia?")) {
+
+        balance -= monto;
+
+        localStorage.setItem("balance", balance);
+
+        alert("Transferencia realizada con éxito.\nSaldo restante: $" + balance);
+    }
+
+}
+</script>
+
+</body>
+</html>
